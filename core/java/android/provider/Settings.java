@@ -8946,6 +8946,16 @@ public final class Settings {
                 "lock_screen_allow_remote_input";
 
         /**
+         * Whether the digits of the PIN bouncer are shuffled each time it is shown.
+         *
+         * If true (1), the digits are shuffled, if false (0) or non-existent, they keep the
+         * standard layout.
+         */
+        @Hide
+        public static final String LOCK_SCREEN_SCRAMBLE_PIN_LAYOUT =
+                "lock_screen_scramble_pin_layout";
+
+        /**
          * Indicates which clock face to show on lock screen and AOD formatted as a serialized
          * {@link org.json.JSONObject} with the format:
          *     {"clock": id, "_applied_timestamp": timestamp}

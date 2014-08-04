@@ -42,6 +42,7 @@ import com.android.systemui.log.logcatLogBuffer
 import com.android.systemui.scene.domain.interactor.sceneInteractor
 import com.android.systemui.securelockdevice.domain.interactor.secureLockDeviceInteractor
 import com.android.systemui.securelockdevice.ui.viewmodel.secureLockDeviceBiometricAuthContentViewModelFactory
+import com.android.systemui.shared.settings.data.repository.secureSettingsRepository
 import com.android.systemui.statusbar.policy.domain.interactor.deviceProvisioningInteractor
 import com.android.systemui.user.domain.interactor.selectedUserInteractor
 import com.android.systemui.user.domain.interactor.userLockedInteractor
@@ -113,6 +114,7 @@ val Kosmos.pinBouncerViewModelFactory by Fixture {
                 simBouncerInteractor = simBouncerInteractor,
                 keyguardKeyboardInteractor = keyguardKeyboardInteractor,
                 a11yInteractor = accessibilityInteractor,
+                secureSettingsRepository = secureSettingsRepository,
                 isInputEnabled = isInputEnabled,
                 onIntentionalUserInput = onIntentionalUserInput,
                 authenticationMethod = authenticationMethod,

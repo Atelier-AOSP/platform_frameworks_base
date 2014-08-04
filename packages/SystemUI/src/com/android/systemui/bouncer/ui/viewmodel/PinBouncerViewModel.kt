@@ -17,6 +17,7 @@
 package com.android.systemui.bouncer.ui.viewmodel
 
 import android.content.Context
+import android.provider.Settings
 import android.view.KeyEvent.KEYCODE_0
 import android.view.KeyEvent.KEYCODE_9
 import android.view.KeyEvent.KEYCODE_DEL
@@ -39,6 +40,7 @@ import com.android.systemui.bouncer.domain.interactor.BouncerInteractor
 import com.android.systemui.bouncer.domain.interactor.SimBouncerInteractor
 import com.android.systemui.bouncer.ui.helper.BouncerHapticPlayer
 import com.android.systemui.res.R
+import com.android.systemui.shared.settings.data.repository.SecureSettingsRepository
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -63,6 +65,7 @@ constructor(
     private val simBouncerInteractor: SimBouncerInteractor,
     keyguardKeyboardInteractor: KeyguardKeyboardInteractor,
     a11yInteractor: AccessibilityInteractor,
+    private val secureSettingsRepository: SecureSettingsRepository,
     @Assisted bouncerHapticPlayer: BouncerHapticPlayer,
     @Assisted isInputEnabled: () -> Boolean,
     @Assisted private val onIntentionalUserInput: () -> Unit,
@@ -96,6 +99,11 @@ constructor(
 
     /** Currently entered pin keys. */
     val pinInput: StateFlow<PinInputViewModel> = mutablePinInput
+
+    /** The digits of the PIN pad in layout order: the 3x3 grid first, then the bottom row. */
+    var digitOrder: List<Int> by mutableStateOf(DEFAULT_DIGIT_ORDER)
+        private set
+
     /** The length of the currently inputted PIN so far. */
     val enteredPinLength: Int by pinInput.map { it.getPin().size }.hydratedStateOf(initialValue = 0)
 
@@ -213,6 +221,20 @@ constructor(
                 interactor.isPinEnhancedPrivacyEnabled
                     .map { !it }
                     .collect { _isDigitButtonAnimationEnabled.value = it }
+            }
+            if (authenticationMethod == AuthenticationMethodModel.Pin) {
+                launch {
+                    secureSettingsRepository
+                        .boolSetting(Settings.Secure.LOCK_SCREEN_SCRAMBLE_PIN_LAYOUT)
+                        .collect { isScrambled ->
+                            digitOrder =
+                                if (isScrambled) {
+                                    DEFAULT_DIGIT_ORDER.shuffled()
+                                } else {
+                                    DEFAULT_DIGIT_ORDER
+                                }
+                        }
+                }
             }
             awaitCancellation()
         }
@@ -441,6 +463,10 @@ constructor(
             authenticationMethod: AuthenticationMethodModel,
             bouncerHapticPlayer: BouncerHapticPlayer,
         ): PinBouncerViewModel
+    }
+
+    companion object {
+        private val DEFAULT_DIGIT_ORDER = listOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 0)
     }
 
     private sealed interface Request
