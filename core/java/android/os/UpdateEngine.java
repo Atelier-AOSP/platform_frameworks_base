@@ -465,6 +465,15 @@ public class UpdateEngine {
         }
     }
 
+    @Hide
+    public void setPerformanceMode(boolean enable) {
+        try {
+            mUpdateEngine.setPerformanceMode(enable);
+        } catch (RemoteException e) {
+            throw e.rethrowFromSystemServer();
+        }
+    }
+
     /**
      * Unbinds the last bound callback function.
      */
