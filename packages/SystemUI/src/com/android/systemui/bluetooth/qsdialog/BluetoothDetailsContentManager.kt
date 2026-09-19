@@ -650,7 +650,7 @@ constructor(
                         if (isInDialog) {
                             context.getColor(
                                 if (item.isActive) InternalR.color.materialColorOnPrimaryContainer
-                                else InternalR.color.materialColorOnSurface
+                                else InternalR.color.materialColorOnSurfaceVariant
                             )
                         } else {
                             context.getColor(
@@ -684,6 +684,7 @@ constructor(
                             if (item.isActive) R.style.TextAppearance_BluetoothTileDialog_Active
                             else R.style.TextAppearance_BluetoothTileDialog
                         )
+                        summaryView.setTextColor(tintColor)
                     } else {
                         nameView.setTextAppearance(
                             if (isDeviceConnected)

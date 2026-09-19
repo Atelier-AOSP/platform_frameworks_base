@@ -128,6 +128,7 @@ constructor(
     // UI Components
     private lateinit var contentView: View
     private lateinit var progressBar: ProgressBar
+    private var progressBarBackground: View? = null
     private lateinit var ethernetLayout: LinearLayout
     private lateinit var mobileNetworkLayout: LinearLayout
     private var secondaryMobileNetworkLayout: LinearLayout? = null
@@ -279,8 +280,11 @@ constructor(
         // Network layouts
         progressBar =
             contentView.requireViewById<ProgressBar>(R.id.wifi_searching_progress).apply {
-                visibility = View.VISIBLE
+                visibility = if (isFlagEnabledAndInDialog) View.GONE else View.VISIBLE
             }
+        if (isFlagEnabledAndInDialog) {
+            progressBarBackground = contentView.requireViewById(R.id.divider)
+        }
 
         // Background drawables
         entryBackgroundActive =
@@ -568,6 +572,11 @@ constructor(
             return
         }
         isProgressBarAnimating = isAnimating
+
+        if (isFlagEnabledAndInDialog) {
+            progressBar.visibility = if (isAnimating) View.VISIBLE else View.GONE
+            progressBarBackground?.visibility = if (isAnimating) View.GONE else View.VISIBLE
+        }
 
         // The progress bar when not animating,
         // changes color and fills to maximum to act as a static background.
@@ -1242,6 +1251,7 @@ constructor(
         wifiForgetButton = null
         doneButton = null
         mobileToggleDivider = null
+        progressBarBackground = null
         internetDialogTitle = null
         internetDialogSubTitle = null
         if (SettingsFlags.receiveTroubleshootingMessageOnInternetDialog()) {
