@@ -6836,13 +6836,6 @@ public final class Settings {
          */
 
         /**
-         * Whether to scramble a pin unlock layout
-         * 0 = 0ff, 1 = on
-         * @hide
-         */
-        public static final String LOCKSCREEN_PIN_SCRAMBLE_LAYOUT = "lockscreen_scramble_pin_layout";
-
-        /**
          * Keys we no longer back up under the current schema, but want to continue to
          * process when restoring historical backup datasets.
          *
@@ -8951,6 +8944,16 @@ public final class Settings {
         @Readable
         public static final String LOCK_SCREEN_ALLOW_REMOTE_INPUT =
                 "lock_screen_allow_remote_input";
+
+        /**
+         * Whether the digits of the PIN bouncer are shuffled each time it is shown.
+         *
+         * If true (1), the digits are shuffled, if false (0) or non-existent, they keep the
+         * standard layout.
+         */
+        @Hide
+        public static final String LOCKSCREEN_SCRAMBLE_PIN_LAYOUT =
+                "lockscreen_scramble_pin_layout";
 
         /**
          * Indicates which clock face to show on lock screen and AOD formatted as a serialized

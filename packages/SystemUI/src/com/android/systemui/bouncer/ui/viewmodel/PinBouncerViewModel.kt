@@ -40,7 +40,7 @@ import com.android.systemui.bouncer.domain.interactor.BouncerInteractor
 import com.android.systemui.bouncer.domain.interactor.SimBouncerInteractor
 import com.android.systemui.bouncer.ui.helper.BouncerHapticPlayer
 import com.android.systemui.res.R
-import com.android.systemui.shared.settings.data.repository.SystemSettingsRepository
+import com.android.systemui.shared.settings.data.repository.SecureSettingsRepository
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -65,7 +65,7 @@ constructor(
     private val simBouncerInteractor: SimBouncerInteractor,
     keyguardKeyboardInteractor: KeyguardKeyboardInteractor,
     a11yInteractor: AccessibilityInteractor,
-    private val systemSettingsRepository: SystemSettingsRepository,
+    private val secureSettingsRepository: SecureSettingsRepository,
     @Assisted bouncerHapticPlayer: BouncerHapticPlayer,
     @Assisted isInputEnabled: () -> Boolean,
     @Assisted private val onIntentionalUserInput: () -> Unit,
@@ -224,8 +224,8 @@ constructor(
             }
             if (authenticationMethod == AuthenticationMethodModel.Pin) {
                 launch {
-                    systemSettingsRepository
-                        .boolSetting(Settings.System.LOCKSCREEN_PIN_SCRAMBLE_LAYOUT)
+                    secureSettingsRepository
+                        .boolSetting(Settings.Secure.LOCKSCREEN_SCRAMBLE_PIN_LAYOUT)
                         .collect { isScrambled ->
                             digitOrder =
                                 if (isScrambled) {
