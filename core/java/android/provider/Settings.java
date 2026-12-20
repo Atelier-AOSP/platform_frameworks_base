@@ -8946,7 +8946,8 @@ public final class Settings {
                 "lock_screen_allow_remote_input";
 
         /**
-         * Whether the digits of the PIN bouncer are shuffled each time it is shown.
+         * Whether the digits of the PIN bouncer are shuffled each time it is shown and after
+         * every incorrect attempt.
          *
          * If true (1), the digits are shuffled, if false (0) or non-existent, they keep the
          * standard layout.
