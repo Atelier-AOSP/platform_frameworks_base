@@ -361,7 +361,7 @@ fun ContentScope.ExpandedShadeHeader(
             }
         }
         Column(
-            verticalArrangement = Arrangement.spacedBy(space = 16.dp, alignment = Alignment.Bottom),
+            verticalArrangement = Arrangement.Bottom,
             modifier =
                 Modifier.fillMaxWidth()
                     .defaultMinSize(minHeight = ShadeHeader.Dimensions.ExpandedHeight),
@@ -408,14 +408,16 @@ fun ContentScope.ExpandedShadeHeader(
                                 }
                             },
                         ),
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier =
+                        Modifier.fillMaxWidth()
+                            .height(viewModel.statusBarHeightPx.toDp(LocalContext.current).dp),
                 ) { measurables, constraints ->
                     val agentIconMeasurable = measurables[0].firstOrNull()
                     val clockMeasurable = measurables[1].first()
                     val carrierGroupMeasurable = measurables.getOrNull(2)?.firstOrNull()
 
                     val agentIconPlaceable =
-                        agentIconMeasurable?.measure(constraints.copy(minWidth = 0))
+                        agentIconMeasurable?.measure(constraints.copy(minWidth = 0, minHeight = 0))
                     val agentIconWidth = agentIconPlaceable?.width ?: 0
                     val spacing = if (agentIconWidth > 0) 3.dp.roundToPx() else 0
 
